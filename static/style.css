@@ -1,0 +1,96 @@
+body {
+    font-family: monospace;
+    font-size: 16px;
+}
+
+.innerContainer {
+    width: 95%;
+    max-width: 900px;
+    margin: 80px auto;
+    padding-bottom: 80px;
+}
+
+h1 {
+    margin: 0;
+}
+
+hr {
+    margin-bottom: 1.5em;
+}
+
+input,
+textarea,
+button,
+select {
+    font-family: inherit;
+    font-size: inherit;
+}
+
+form p {
+    margin: 0.75em 0;
+}
+
+form label {
+    display: block;
+}
+
+input[type="text"] {
+    width: 100%;
+    max-width: 400px;
+}
+
+textarea {
+    width: 100%;
+    max-width: 400px;
+    height: 80px;
+}
+
+input[type="number"] {
+    width: 4em;
+}
+
+.hint {
+    color: gray;
+    font-style: italic;
+}
+
+.banner {
+    border: 1px solid;
+    padding: 0.5em 0.75em;
+    margin-bottom: 1.5em;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th,
+td {
+    border: 1px solid black;
+    padding: 0.3em 0.6em;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    font-weight: bold;
+}
+
+.num {
+    text-align: center;
+}
+
+.tableWrap {
+    overflow-x: auto;
+}
+
+@media (width <=600px) {
+    body {
+        font-size: 12px;
+    }
+
+    .innerContainer {
+        margin-top: 40px;
+    }
+}

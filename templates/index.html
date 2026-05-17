@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLIP TABLE; — register your DB</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="innerContainer">
+        <h1>FLIP TABLE;</h1>
+        <p>Database registration. This database runs on <b>iPod nano 6th gen</b>.</p>
+
+        {% if success %}
+        <div class="banner">Registered! Scroll down to see your entry.</div>
+        {% endif %}
+        {% if error %}
+        <div class="banner">{{ error }}</div>
+        {% endif %}
+
+        <h2>Register</h2>
+        <hr>
+        <form method="post" action="/register">
+            <p>
+                <label>Your name<br>
+                    <input type="text" name="name" required maxlength="80">
+                </label>
+            </p>
+            <p>
+                <label>Database name<br>
+                    <input type="text" name="db_name" required maxlength="80">
+                </label>
+            </p>
+            <p>
+                <label>Short description<br>
+                    <textarea name="short_description" required maxlength="240"></textarea>
+                </label>
+            </p>
+
+            <p>Self-rate your specs <span class="hint">(0 = unspeakably bad &rarr; 10 = unironically really good)</span>
+            </p>
+            {% for field, label, context in rating_fields %}
+            <p>
+                <label>
+                    <select name="{{ field }}" required>
+                        <option value="" disabled selected></option>
+                        {% for n in range(11) %}
+                        <option value="{{ n }}">{{ n }}</option>
+                        {% endfor %}
+                    </select>
+                    {{ label }} <span class="hint">({{ context }})</span>
+                </label>
+            </p>
+            {% endfor %}
+
+            <p>
+                <label>
+                    <input type="checkbox" name="will_present" value="true" checked>
+                    Will you present?
+                </label>
+            </p>
+            <p>
+                <label>
+                    <input type="checkbox" name="on_website" value="true" checked>
+                    OK to feature your project on fliptable.nyc?
+                </label>
+            </p>
+
+            <p><button type="submit">Register</button></p>
+        </form>
+
+        <h2>Registered DBs</h2>
+        <hr>
+        {% if rows %}
+        <div class="tableWrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>name</th>
+                        <th>db</th>
+                        <th>description</th>
+                        <th>storage</th>
+                        <th>availability</th>
+                        <th>consistency</th>
+                        <th>read</th>
+                        <th>write</th>
+                        <th>presenting?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in rows %}
+                    <tr>
+                        <td>{{ r.name }}</td>
+                        <td>{{ r.db_name }}</td>
+                        <td>{{ r.short_description or "" }}</td>
+                        <td class="num">{{ r.storage }}</td>
+                        <td class="num">{{ r.availability }}</td>
+                        <td class="num">{{ r.consistency }}</td>
+                        <td class="num">{{ r.read_speed }}</td>
+                        <td class="num">{{ r.write_speed }}</td>
+                        <td class="num">{{ "Yes" if r.will_present else "No" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p><i>No DBs registered yet.</i></p>
+        {% endif %}
+    </div>
+</body>
+
+</html>
